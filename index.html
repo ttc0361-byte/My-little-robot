@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Little Robot — AI 魔法變變變</title>
+  <style>
+    :root {
+      --bg-grad-start: #eef6ff;
+      --bg-grad-end: #f3fdf8;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --accent-blue: #2563eb;
+      --accent-blue-dark: #1d4ed8;
+      --accent-green: #059669;
+      --accent-green-dark: #047857;
+      --box-blue-bg: #eff6ff;
+      --box-blue-border: #bfdbfe;
+      --box-green-bg: #ecfdf5;
+      --box-green-border: #a7f3d0;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: linear-gradient(160deg, var(--bg-grad-start) 0%, var(--bg-grad-end) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      margin-bottom: 18px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 23px;
+      line-height: 1.3;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .open-gemini-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .open-gemini-btn:active {
+      transform: scale(0.99);
+      opacity: 0.94;
+    }
+
+    .method-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .method-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .method-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .tag-blue {
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .tag-green {
+      background: #d1fae5;
+      color: #047857;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .method-desc {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .selector-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .prompt-box-blue {
+      background: var(--box-blue-bg);
+      border: 1px solid var(--box-blue-border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 14px;
+      line-height: 1.55;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+
+    .prompt-box-green {
+      background: var(--box-green-bg);
+      border: 1px solid var(--box-green-border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 14px;
+      line-height: 1.55;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #ffffff;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-blue {
+      background: var(--accent-blue);
+    }
+
+    .btn-blue:hover {
+      background: var(--accent-blue-dark);
+    }
+
+    .btn-green {
+      background: var(--accent-green);
+    }
+
+    .btn-green:hover {
+      background: var(--accent-green-dark);
+    }
+
+    .steps-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .steps-card h2 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      color: #0f172a;
+    }
+
+    .steps-card ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .steps-card li {
+      margin-bottom: 5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="badge">My Little Robot · 親子 AI 工作坊</div>
+      <h1>🤖 把孩子的畫變成 3D 機械人！</h1>
+      <p class="subtitle">
+        家長只要一按複製指令，再撳掣打開 <strong>Google Gemini</strong>，就可以同小朋友一齊整出獨一無二嘅 3D 機械人！
+      </p>
+      <a class="open-gemini-btn" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">
+        🚀 撳掣打開 Google Gemini
+      </a>
+    </div>
+
+    <!-- 方法一：文字生成 -->
+    <div class="method-card">
+      <div class="method-header">
+        <h2 class="method-title">方法一：文字生成</h2>
+        <span class="tag-blue">數量最準確</span>
+      </div>
+      <p class="method-desc">
+        揀返小朋友工作紙圈選嘅顏色同數量（或者直接複製下方模板再改 `[ ]`），一按即複製：
+      </p>
+
+      <div class="selector-grid">
+        <div class="field-group">
+          <label for="colourSelect">顏色 Colour</label>
+          <select id="colourSelect" onchange="updateMethodOne()">
+            <option value="[COLOUR]">（未揀 / 保留 [COLOUR]）</option>
+            <option value="green">Green（綠色）</option>
+            <option value="blue">Blue（藍色）</option>
+            <option value="pink">Pink（粉紅色）</option>
+            <option value="yellow">Yellow（黃色）</option>
+            <option value="red">Red（紅色）</option>
+            <option value="orange">Orange（橙色）</option>
+            <option value="purple">Purple（紫色）</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="eyesSelect">眼睛 Eyes</label>
+          <select id="eyesSelect" onchange="updateMethodOne()">
+            <option value="[NUMBER]">（未揀 / 保留 [NUMBER]）</option>
+            <option value="one">one（1 隻）</option>
+            <option value="two">two（2 隻）</option>
+            <option value="three">three（3 隻）</option>
+            <option value="four">four（4 隻）</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="armsSelect">手臂 Arms</label>
+          <select id="armsSelect" onchange="updateMethodOne()">
+            <option value="[NUMBER]">（未揀 / 保留 [NUMBER]）</option>
+            <option value="one">one（1 隻）</option>
+            <option value="two">two（2 隻）</option>
+            <option value="three">three（3 隻）</option>
+            <option value="four">four（4 隻）</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="legsSelect">雙腳 Legs</label>
+          <select id="legsSelect" onchange="updateMethodOne()">
+            <option value="[NUMBER]">（未揀 / 保留 [NUMBER]）</option>
+            <option value="one">one（1 隻）</option>
+            <option value="two">two（2 隻）</option>
+            <option value="three">three（3 隻）</option>
+            <option value="four">four（4 隻）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="prompt-box-blue" id="promptOneText">A cute 3D cartoon robot, [COLOUR], with [NUMBER] eyes, [NUMBER] arms, and [NUMBER] legs, friendly expression, clean light background, children's book illustration style.</div>
+
+      <button class="copy-btn btn-blue" onclick="copyText('promptOneText', '已複製「方法一」指令！')">
+        📋 一按複製「方法一」指令
+      </button>
+    </div>
+
+    <!-- 方法二：拍照變身 -->
+    <div class="method-card">
+      <div class="method-header">
+        <h2 class="method-title">方法二：拍照變身</h2>
+        <span class="tag-green">保留手繪神韻</span>
+      </div>
+      <p class="method-desc">
+        喺 Gemini 撳「+」拍下整張《My Little Robot》工作紙（影清楚上方表格同下方畫作），再貼上以下指令：
+      </p>
+
+      <div class="prompt-box-green" id="promptTwoText">Turn the robot drawing in the bottom box into a cute 3D cartoon robot, matching the circled colour and number of eyes, arms, and legs in the table above. Clean light background.</div>
+
+      <button class="copy-btn btn-green" onclick="copyText('promptTwoText', '已複製「方法二」指令！')">
+        📋 一按複製「方法二」指令
+      </button>
+    </div>
+
+    <!-- 簡單操作步驟 -->
+    <div class="steps-card">
+      <h2>💡 家長使用小貼士</h2>
+      <ol>
+        <li>撳上面「<strong>一按複製指令</strong>」掣。</li>
+        <li>撳「<strong>撳掣打開 Google Gemini</strong>」（如未登入，請先登入 Google 帳號）。</li>
+        <li>如用<strong>方法二</strong>，先撳 Gemini 輸入框旁嘅「<strong>+</strong>」影低成張工作紙；再喺輸入框<strong>貼上（Paste）</strong>指令並傳送！</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已複製！</div>
+
+  <script>
+    function updateMethodOne() {
+      const colour = document.getElementById("colourSelect").value;
+      const eyes = document.getElementById("eyesSelect").value;
+      const arms = document.getElementById("armsSelect").value;
+      const legs = document.getElementById("legsSelect").value;
+
+      const text = `A cute 3D cartoon robot, ${colour}, with ${eyes} eyes, ${arms} arms, and ${legs} legs, friendly expression, clean light background, children's book illustration style.`;
+      document.getElementById("promptOneText").textContent = text;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    async function copyText(elementId, successMsg) {
+      const text = document.getElementById(elementId).textContent;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.style.position = "fixed";
+          textarea.style.left = "-9999px";
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          document.body.removeChild(textarea);
+        }
+        showToast(successMsg);
+      } catch (err) {
+        showToast("請長按上方文字框手動複製");
+      }
+    }
+  </script>
+</body>
+</html>
