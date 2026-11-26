@@ -291,10 +291,10 @@
       <div class="badge">My Little Robot · 親子 AI 工作坊</div>
       <h1>🤖 把孩子的畫變成 3D 機械人！</h1>
       <p class="subtitle">
-        家長只要一按複製指令，再撳掣打開 <strong>Google Gemini</strong>，就可以同小朋友一齊整出獨一無二嘅 3D 機械人！
+        家長只需一鍵複製指令，再點擊按鈕開啟 <strong>Google Gemini</strong>，便可與孩子一同創作獨一無二的 3D 機械人！
       </p>
       <a class="open-gemini-btn" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">
-        🚀 撳掣打開 Google Gemini
+        🚀 點擊開啟 Google Gemini
       </a>
     </div>
 
@@ -305,14 +305,14 @@
         <span class="tag-blue">數量最準確</span>
       </div>
       <p class="method-desc">
-        揀返小朋友工作紙圈選嘅顏色同數量（或者直接複製下方模板再改 `[ ]`），一按即複製：
+        請選擇孩子在工作紙上圈選的顏色及數量（或直接複製下方範本並修改 <code>[ ]</code>），一鍵即可複製：
       </p>
 
       <div class="selector-grid">
         <div class="field-group">
           <label for="colourSelect">顏色 Colour</label>
           <select id="colourSelect" onchange="updateMethodOne()">
-            <option value="[COLOUR]">（未揀 / 保留 [COLOUR]）</option>
+            <option value="[COLOUR]">（未選擇 / 保留 [COLOUR]）</option>
             <option value="green">Green（綠色）</option>
             <option value="blue">Blue（藍色）</option>
             <option value="pink">Pink（粉紅色）</option>
@@ -326,7 +326,7 @@
         <div class="field-group">
           <label for="eyesSelect">眼睛 Eyes</label>
           <select id="eyesSelect" onchange="updateMethodOne()">
-            <option value="[NUMBER]">（未揀 / 保留 [NUMBER]）</option>
+            <option value="[NUMBER]">（未選擇 / 保留 [NUMBER]）</option>
             <option value="one">one（1 隻）</option>
             <option value="two">two（2 隻）</option>
             <option value="three">three（3 隻）</option>
@@ -337,7 +337,7 @@
         <div class="field-group">
           <label for="armsSelect">手臂 Arms</label>
           <select id="armsSelect" onchange="updateMethodOne()">
-            <option value="[NUMBER]">（未揀 / 保留 [NUMBER]）</option>
+            <option value="[NUMBER]">（未選擇 / 保留 [NUMBER]）</option>
             <option value="one">one（1 隻）</option>
             <option value="two">two（2 隻）</option>
             <option value="three">three（3 隻）</option>
@@ -348,7 +348,7 @@
         <div class="field-group">
           <label for="legsSelect">雙腳 Legs</label>
           <select id="legsSelect" onchange="updateMethodOne()">
-            <option value="[NUMBER]">（未揀 / 保留 [NUMBER]）</option>
+            <option value="[NUMBER]">（未選擇 / 保留 [NUMBER]）</option>
             <option value="one">one（1 隻）</option>
             <option value="two">two（2 隻）</option>
             <option value="three">three（3 隻）</option>
@@ -360,7 +360,7 @@
       <div class="prompt-box-blue" id="promptOneText">A cute 3D cartoon robot, [COLOUR], with [NUMBER] eyes, [NUMBER] arms, and [NUMBER] legs, friendly expression, clean light background, children's book illustration style.</div>
 
       <button class="copy-btn btn-blue" onclick="copyText('promptOneText', '已複製「方法一」指令！')">
-        📋 一按複製「方法一」指令
+        📋 一鍵複製「方法一」指令
       </button>
     </div>
 
@@ -371,23 +371,23 @@
         <span class="tag-green">保留手繪神韻</span>
       </div>
       <p class="method-desc">
-        喺 Gemini 撳「+」拍下整張《My Little Robot》工作紙（影清楚上方表格同下方畫作），再貼上以下指令：
+        於 Gemini 點擊「+」拍攝整張《My Little Robot》工作紙（清楚拍攝上方表格及下方畫作），再貼上以下指令：
       </p>
 
       <div class="prompt-box-green" id="promptTwoText">Turn the robot drawing in the bottom box into a cute 3D cartoon robot, matching the circled colour and number of eyes, arms, and legs in the table above. Clean light background.</div>
 
       <button class="copy-btn btn-green" onclick="copyText('promptTwoText', '已複製「方法二」指令！')">
-        📋 一按複製「方法二」指令
+        📋 一鍵複製「方法二」指令
       </button>
     </div>
 
     <!-- 簡單操作步驟 -->
     <div class="steps-card">
-      <h2>💡 家長使用小貼士</h2>
+      <h2>💡 家長使用提示</h2>
       <ol>
-        <li>撳上面「<strong>一按複製指令</strong>」掣。</li>
-        <li>撳「<strong>撳掣打開 Google Gemini</strong>」（如未登入，請先登入 Google 帳號）。</li>
-        <li>如用<strong>方法二</strong>，先撳 Gemini 輸入框旁嘅「<strong>+</strong>」影低成張工作紙；再喺輸入框<strong>貼上（Paste）</strong>指令並傳送！</li>
+        <li>點擊上方「<strong>一鍵複製指令</strong>」按鈕。</li>
+        <li>點擊「<strong>點擊開啟 Google Gemini</strong>」（如尚未登入，請先登入 Google 帳戶）。</li>
+        <li>如採用<strong>方法二</strong>，請先點擊 Gemini 輸入框旁的「<strong>+</strong>」拍攝整張工作紙；再於輸入框<strong>貼上（Paste）</strong>指令並傳送！</li>
       </ol>
     </div>
   </div>
